@@ -1,12 +1,12 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { productPage as t, straps, type Strap } from "@/lib/content";
+import { productPage as t, type Strap } from "@/lib/content";
 import { toman } from "@/lib/format";
 import s from "./StrapPicker.module.css";
 
-type Props = { value: Strap; onChange: (id: string) => void };
+type Props = { straps: Strap[]; value: Strap; onChange: (id: string) => void };
 
-export default function StrapPicker({ value, onChange }: Props) {
+export default function StrapPicker({ straps, value, onChange }: Props) {
   const move = (dir: 1 | -1) => {
     const i = straps.findIndex((x) => x.id === value.id);
     onChange(straps[(i + dir + straps.length) % straps.length].id);

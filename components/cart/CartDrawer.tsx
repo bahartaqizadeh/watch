@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { lineKey, useCart } from "./CartProvider";
-import { cartText as t, getProduct, getStrap } from "@/lib/content";
+import { cartText as t, getProduct, getStrap, photoFor } from "@/lib/content";
 import { toman } from "@/lib/format";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { MOBILE_QUERY } from "@/lib/motion";
@@ -23,7 +23,7 @@ export default function CartDrawer() {
   const drag = useRef<{ id: number; startY: number; t: number } | null>(null);
 
   const rows = lines
-    .map((l) => ({ l, p: getProduct(l.productId), st: getStrap(l.strapId) }))
+    .map((l) => ({ l, p: getProduct(l.productId), st: getStrap(l.strapId, getProduct(l.productId)) }))
     .filter((r): r is { l: typeof r.l; p: NonNullable<typeof r.p>; st: typeof r.st } => !!r.p);
   const subtotal = rows.reduce((a, r) => a + (r.p.price + r.st.delta) * r.l.qty, 0);
 
@@ -126,7 +126,7 @@ export default function CartDrawer() {
                             animate={{ opacity: 1, y: 0, transition: { duration: 0.35, ease: outEase, delay: 0.1 + i * 0.04 } }}
                             exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.18, ease: outEase } }}>
                             <div className={s.thumb}>
-                              <img src={p.image || "/images/aurum-watch-hero.png"} alt={p.name} />
+                              <img src={photoFor(p, st.id)} alt={p.name} />
                             </div>
                             <div className={s.info}>
                               <Link href={`/products/${p.id}`} onClick={closeCart}><h3>{p.name}</h3></Link>
