@@ -48,7 +48,7 @@ export default function Admin() {
               <svg viewBox="0 0 42 42" aria-hidden>{donut.map(([l, v, c]) => { const o = off; off += v; return <circle key={l} cx="21" cy="21" r="15.9" stroke={c} strokeDasharray={`${v} ${100 - v}`} strokeDashoffset={25 - o} />; })}</svg>
               <ul>{donut.map(([l, v, c]) => <li key={l}><i style={{ background: c }} />{l}<b>{fa(v)}٪</b></li>)}</ul></section>
             {ordersCard}
-            <section className={`${s.card} ${s.low}`}><h2>موجودی کم</h2>{[["ivoire", 5], ["bleu", 8]].map(([id, n]) => <p key={id}><img src={`/images/${id}.jpg`} alt="" />{catalog.find((p) => p.id === id)?.name}<b>{fa(+n)} عدد</b></p>)}</section>
+            <section className={`${s.card} ${s.low}`}><h2>موجودی کم</h2>{[["ivoire", 5], ["bleu", 8]].map(([id, n]) => <p key={id}><img src={catalog.find((p) => p.id === id)?.image} alt="" />{catalog.find((p) => p.id === id)?.name}<b>{fa(+n)} عدد</b></p>)}</section>
           </>}
           {tab === tabs[1] && ordersCard}
           {tab !== tabs[1] && <section className={`${s.card} ${s.full}`}><h2>{tab === tabs[0] ? "محصولات پرفروش" : "همهٔ محصولات"}</h2>

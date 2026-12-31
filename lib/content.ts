@@ -108,8 +108,6 @@ const EXTRA: Product[] = [
 
 // همهٔ محصولات فروشگاه (صفحهٔ /products). بخش «پرفروش‌ها»ی خانه فقط ۴ محصول اول است.
 // عکس‌های موقت (بریده از پوستر طرح)؛ با عکس واقعی محصول جایگزین شوند.
-for (const p of bestsellers.products as Product[])
-  if (["noir", "verde", "bleu", "ivoire"].includes(p.id)) p.image = `/images/${p.id}.jpg`;
 
 const productPhoto = "/images/aurum-watch-hero.png";
 // تصویر عکاسی‌شدهٔ فعلی به‌عنوان تصویر جایگزین تا زمان بارگذاری عکس اختصاصی هر SKU.
