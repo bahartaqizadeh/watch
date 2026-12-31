@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { lineKey, useCart } from "./CartProvider";
 import { cartText as t, getProduct, getStrap } from "@/lib/content";
+import { productPhotoFor } from "@/lib/content";
 import { toman } from "@/lib/format";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { MOBILE_QUERY } from "@/lib/motion";
@@ -126,7 +127,7 @@ export default function CartDrawer() {
                             animate={{ opacity: 1, y: 0, transition: { duration: 0.35, ease: outEase, delay: 0.1 + i * 0.04 } }}
                             exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.18, ease: outEase } }}>
                             <div className={s.thumb}>
-                              <img src={p.image || "/images/aurum-watch-hero.png"} alt={p.name} />
+                              <img src={productPhotoFor(p, st.id)} alt={p.name} />
                             </div>
                             <div className={s.info}>
                               <Link href={`/products/${p.id}`} onClick={closeCart}><h3>{p.name}</h3></Link>

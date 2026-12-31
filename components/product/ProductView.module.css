@@ -69,3 +69,5 @@
 
 .watchPhoto{width:100%;height:100%;object-fit:cover;object-position:68% center;border-radius:30px;mix-blend-mode:screen;filter:drop-shadow(0 30px 40px rgba(0,0,0,.65));mask-image:radial-gradient(ellipse at 65% 50%,#000 46%,rgba(0,0,0,.9) 68%,transparent 86%);-webkit-mask-image:radial-gradient(ellipse at 65% 50%,#000 46%,rgba(0,0,0,.9) 68%,transparent 86%)}
 @media(max-width:1000px){.watchPhoto{border-radius:22px;mask-image:linear-gradient(to bottom,#000 75%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 75%,transparent 100%)}}
+
+.realPhoto{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 32px rgba(0,0,0,.5));mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 80%,transparent)}

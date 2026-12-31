@@ -4,12 +4,12 @@ import { productPage as t, straps, type Strap } from "@/lib/content";
 import { toman } from "@/lib/format";
 import s from "./StrapPicker.module.css";
 
-type Props = { value: Strap; onChange: (id: string) => void };
+type Props = { value: Strap; onChange: (id: string) => void; options: Strap[] };
 
-export default function StrapPicker({ value, onChange }: Props) {
+export default function StrapPicker({ value, onChange, options }: Props) {
   const move = (dir: 1 | -1) => {
-    const i = straps.findIndex((x) => x.id === value.id);
-    onChange(straps[(i + dir + straps.length) % straps.length].id);
+    const i = options.findIndex((x) => x.id === value.id);
+    onChange(options[(i + dir + options.length) % options.length].id);
   };
   return (
     <div>
@@ -30,7 +30,7 @@ export default function StrapPicker({ value, onChange }: Props) {
           if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); move(1); }
           if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); move(-1); }
         }}>
-        {straps.map((st) => {
+        {options.map((st) => {
           const on = st.id === value.id;
           return (
             <button key={st.id} role="radio" aria-checked={on} aria-label={st.name}

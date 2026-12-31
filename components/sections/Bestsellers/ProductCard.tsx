@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useCart } from "@/components/cart/CartProvider";
 import { bestsellers, straps, type Product } from "@/lib/content";
+import { strapsFor } from "@/lib/content";
 import { toman } from "@/lib/format";
 import { ease, revealViewport } from "@/lib/motion";
 import s from "./ProductCard.module.css";
@@ -34,7 +35,7 @@ export default function ProductCard({ item, index }: { item: Product; index: num
       </div>
       <div className={s.buy}>
         <b>{toman(item.price)} <small>{bestsellers.currency}</small></b>
-        <button className={s.add} onClick={() => add({ productId: item.id, strapId: straps[0].id })}>{bestsellers.add}</button>
+        <button className={s.add} onClick={() => add({ productId: item.id, strapId: strapsFor(item.id)[0].id })}>{bestsellers.add}</button>
       </div>
     </motion.div>
   );

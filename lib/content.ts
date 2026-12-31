@@ -274,3 +274,18 @@ export const paymentOptions = [
   { id: "gateway", name: "پرداخت آنلاین", desc: "درگاه امن بانکی" },
   { id: "card", name: "کارت به کارت", desc: "اطلاعات حساب بعد از ثبت سفارش نمایش داده می‌شود" },
 ];
+
+// عکس‌های واقعی؛ کلید هر عکس شناسهٔ بند است
+const leather = ["black", "cognac", "forest"];
+const variants = (id: string, ids: string[]) => Object.fromEntries(ids.map((s) => [s, `/products/${id}-${s}.jpg`]));
+const photos: Record<string, Record<string, string>> = {
+  noir: variants("noir", leather),
+  havane: variants("havane", ["cognac", "black", "forest"]),
+  onyx: { steel: "/products/onyx.jpg" },
+  acier: { steel: "/products/acier.jpg" },
+};
+straps.push({ id: "steel", name: "دستبند استیل", kind: "metal", color: "#aeb4bd", swatch: "#aeb4bd", delta: 0 });
+for (const p of catalog) if (photos[p.id]) { p.gallery = Object.values(photos[p.id]); p.image = p.gallery[0]; }
+export const strapsFor = (id: string) => straps.filter((s) => (photos[id] ? s.id in photos[id] : s.id !== "steel"));
+export const productPhotoFor = (p: Product, strapId: string) => photos[p.id]?.[strapId] ?? p.image ?? "/images/aurum-watch-hero.png";
+export const hasPhoto = (id: string) => id in photos;

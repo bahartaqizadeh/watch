@@ -4,6 +4,7 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useCart } from "@/components/cart/CartProvider";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { getStrap, productPage as t, straps, type Product } from "@/lib/content";
+import { strapsFor, productPhotoFor, hasPhoto } from "@/lib/content";
 import { ease, COMPACT_QUERY } from "@/lib/motion";
 import Price from "./Price";
 import StrapPicker from "./StrapPicker";
@@ -11,7 +12,7 @@ import ProductDetails from "./ProductDetails";
 import s from "./ProductView.module.css";
 
 export default function ProductView({ product }: { product: Product }) {
-  const [strapId, setStrapId] = useState(straps[0].id);
+  const [strapId, setStrapId] = useState(strapsFor(product.id)[0].id);
   const strap = getStrap(strapId);
   const { add } = useCart();
   const compact = useMediaQuery(COMPACT_QUERY);
@@ -80,7 +81,7 @@ export default function ProductView({ product }: { product: Product }) {
                 transition={{ duration: 0.8, ease }}>
                 <span className={s.glow} />
                 <span className={s.shade} aria-hidden />
-                <img className={s.watchPhoto} src={product.image || "/images/aurum-watch-hero.png"} alt={`نمای نزدیک ${product.name}`} />
+                <img className={hasPhoto(product.id) ? s.realPhoto : s.watchPhoto} src={productPhotoFor(product, strap.id)} alt={`نمای نزدیک ${product.name}`} />
               </motion.div>
             </motion.div>
           </div>
@@ -90,7 +91,7 @@ export default function ProductView({ product }: { product: Product }) {
             <motion.div style={{ x: dockX }}>
               <motion.div className={s.dock} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease, delay: 0.25 }}>
-                <StrapPicker value={strap} onChange={setStrapId} />
+                <StrapPicker options={strapsFor(product.id)} value={strap} onChange={setStrapId} />
                 <button className={`${s.cta} ${s.dockCta}`} onClick={addToCart}>
                   <span>{t.add}</span>
                   <span className={s.ctaPrice}><Price value={price} /> <small>{t.currency}</small></span>

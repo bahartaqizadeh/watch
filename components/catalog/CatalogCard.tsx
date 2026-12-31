@@ -5,6 +5,7 @@ import Watch from "@/components/watch/Watch";
 import Icon from "@/components/ui/Icon";
 import { useCart } from "@/components/cart/CartProvider";
 import { catalogText as t, straps, type Product } from "@/lib/content";
+import { strapsFor } from "@/lib/content";
 import { media } from "@/lib/media";
 import { toman } from "@/lib/format";
 import s from "./CatalogCard.module.css";
@@ -30,7 +31,7 @@ export default function CatalogCard({ item }: { item: Product }) {
       </div>
       <div className={s.buy}>
         <b>{toman(item.price)} <small>{t.currency}</small></b>
-        <button className={s.add} aria-label={`${t.add}: ${item.name}`} onClick={() => add({ productId: item.id, strapId: straps[0].id })}>
+        <button className={s.add} aria-label={`${t.add}: ${item.name}`} onClick={() => add({ productId: item.id, strapId: strapsFor(item.id)[0].id })}>
           <Icon name="plus" size={20} />
         </button>
       </div>
