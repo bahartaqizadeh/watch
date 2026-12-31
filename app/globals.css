@@ -31,3 +31,10 @@ html.lenis,html.lenis body{height:auto}
   .trust-strip ul{grid-template-columns:1fr 1fr;border-top:none;padding-top:0;row-gap:22px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+
+/* توکن‌های معنایی مشترک (تم پنل) */
+:root{--surface-0:#0e0a08;--surface-1:#18110d;--surface-2:#261c14;--line:rgba(216,185,138,.2);--text:#f5ede3;--muted:#bcae9d;--gold:#d8b98a;--shadow:0 16px 48px rgba(0,0,0,.4)}
+body{background:radial-gradient(ellipse 80% 40% at 80% 0,rgba(166,120,70,.16),transparent),var(--surface-0)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button,a{-webkit-tap-highlight-color:transparent}button:active{scale:.98}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

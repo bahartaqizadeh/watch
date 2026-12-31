@@ -1,0 +1,10 @@
+.page{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;max-width:1120px;margin:auto;padding:104px 24px 120px;align-items:center}
+.art{grid-column:span 7;text-align:center}.art img{width:100%;border-radius:24px;animation:float 7s ease-in-out infinite}.art p{font:600 49px var(--font-latin);color:var(--gold)}
+.card{grid-column:span 5;display:grid;gap:16px;padding:32px;border-radius:24px;background:var(--surface-1);border:1px solid var(--line);box-shadow:var(--shadow);animation:in .5s both}
+.card h1{font:600 32px var(--font-display)}.card label{display:grid;gap:8px;color:var(--muted)}
+.card input{min-height:48px;padding:0 16px;border-radius:8px;border:1px solid #806c52;background:var(--surface-0);color:var(--text);font:inherit}
+.tabs{display:flex;gap:8px}.tabs button,.cta,.row{min-height:48px;padding:0 16px;border-radius:8px;transition:.2s}.tabs button{flex:1;border:1px solid var(--line)}
+.tabs [aria-pressed=true],.cta{background:var(--gold);color:#1a120b;font-weight:700}.cta:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.row{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line)}.row:hover{background:var(--surface-2)}.card small{color:var(--muted)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:860px){.art,.card{grid-column:1/-1}.art img{max-height:200px;object-fit:cover}.card{padding:24px}}

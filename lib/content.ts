@@ -8,6 +8,7 @@ export const navLinks = [
   { label: "نسخه محدود", href: "/#featured" },
   { label: "داستان ما", href: "/#story" },
   { label: "تماس", href: "/contact" },
+  { label: "حساب من", href: "/account" },
 ];
 
 export const hero = {
@@ -43,8 +44,6 @@ export type Product = {
   id: string; name: string; tag: string; category: Category; price: number; desc: string; rating?: string; sold?: string;
   badge?: string; dial: string; metal: Metal;
   gallery?: string[]; // عکس‌های واقعی اضافه (مثلاً ["/products/noir-1.webp"])
-  strapIds?: string[]; // بندهای موجود؛ خالی = همه
-  strapImages?: Record<string, string>; // عکس محصول برای هر بند
   image?: string; // مسیر عکس داخل public/ (مثلاً "/products/noir.webp")؛ اگه خالی باشه ساعت SVG نشون داده می‌شه
 };
 
@@ -75,6 +74,7 @@ export const straps: Strap[] = [
   { id: "nato", name: "پارچه‌ای ناتو", kind: "fabric", color: "#243049", accent: "#c9a96e", swatch: "repeating-linear-gradient(90deg,#243049 0 7px,#c9a96e 7px 10px)", delta: 0 },
   { id: "bracelet", name: "دستبند فلزی", kind: "metal", color: "#aeb4bd", swatch: "linear-gradient(135deg,#f6dcc6,#cf977a 55%,#7a4a38)", delta: 14000000 },
 ];
+export const getStrap = (id: string) => straps.find((s) => s.id === id) ?? straps[0];
 const GOLD: Metal = ["#f8e7b4", "#d4af37", "#8a6d1d"];
 const GUN: Metal = ["#d0d3d8", "#6b7079", "#2f333b"];
 
@@ -88,8 +88,8 @@ const EXTRA: Product[] = [
     desc: "الهام‌گرفته از ساعت‌های قایقرانی؛ صفحهٔ آبی عمیق و خوانایی عالی." },
   { id: "titane", category: "men", name: "Titane Pilote", tag: "اتوماتیک · تیتانیوم", price: 176000000, badge: "جدید", dial: "#1d1f22", metal: GUN,
     desc: "کیس سبک تیتانیوم و صفحهٔ شب‌خوان؛ ساعتی سبک برای مچ‌های همیشه در حرکت." },
-  { id: "havane", category: "men", name: "Havane Héritage", tag: "مکانیکی · رزگلد", price: 142000000, dial: "#3a2616", metal: CHAMP,
-    desc: "صفحهٔ تیره با کیس رزگلد، بند چرم و موومنت مکانیکی؛ حس کلاسیک قدیمی." },
+  { id: "havane", category: "men", name: "Havane Héritage", tag: "مکانیکی · قهوه‌ای", price: 142000000, dial: "#3a2616", metal: CHAMP,
+    desc: "صفحهٔ قهوه‌ای گرم با کیس شامپاین و موومنت مکانیکی؛ حس کلاسیک قدیمی." },
   { id: "rose", category: "women", name: "Rose Éclat", tag: "اتوماتیک · رزگلد", price: 74500000, dial: "#3a2428", metal: ROSE,
     desc: "ظریف و گرم با کیس رزگلد و صفحهٔ شرابی؛ مناسب مهمانی و هر روز." },
   { id: "perle", category: "women", name: "Perle Lumière", tag: "کوارتز · شامپاین", price: 52000000, dial: "#2c2a28", metal: CHAMP,
@@ -99,7 +99,7 @@ const EXTRA: Product[] = [
   { id: "opale", category: "women", name: "Opale Soirée", tag: "اتوماتیک · استیل", price: 84000000, dial: "#1b2a33", metal: STEEL,
     desc: "کیس استیل براق و صفحهٔ آبی-سبز؛ ظریف و کمی متفاوت." },
   { id: "celeste", category: "women", name: "Céleste Argent", tag: "کوارتز · نقره‌ای", price: 58500000, dial: "#202a40", metal: STEEL,
-    desc: "ساعت کوارتز با صفحهٔ نقره‌ای و کیس نقره‌ای؛ سبک و دقیق." },
+    desc: "ساعت کوارتز با صفحهٔ آبی شب و کیس نقره‌ای؛ سبک و دقیق." },
   { id: "camelia", category: "women", name: "Camélia Doré", tag: "اتوماتیک · طلایی", price: 128000000, dial: "#2a2418", metal: GOLD,
     desc: "کیس طلایی و صفحهٔ تیرهٔ گرم؛ ساعتی برای مناسبت‌های خاص." },
   { id: "soie", category: "women", name: "Soie Rosée", tag: "اتوماتیک · رزگلد", price: 91000000, dial: "#33242b", metal: ROSE,
@@ -107,31 +107,11 @@ const EXTRA: Product[] = [
 ];
 
 // همهٔ محصولات فروشگاه (صفحهٔ /products). بخش «پرفروش‌ها»ی خانه فقط ۴ محصول اول است.
+// عکس‌های موقت (بریده از پوستر طرح)؛ با عکس واقعی محصول جایگزین شوند.
+for (const p of bestsellers.products as Product[])
+  if (["noir", "verde", "bleu", "ivoire"].includes(p.id)) p.image = `/images/${p.id}.jpg`;
 
-// عکس‌های واقعی؛ برای محصولات چرمی هر رنگ بند یک عکس جدا دارد
-const dir = "/images/products";
-const PHOTOS: Record<string, { strapIds: string[]; files: string[] }> = {
-  noir: { strapIds: ["black", "cognac", "forest"], files: ["noir-black", "noir-cognac", "noir-forest"] },
-  havane: { strapIds: ["cognac", "black", "forest"], files: ["havane-cognac", "havane-black", "havane-forest"] },
-  acier: { strapIds: ["bracelet"], files: ["acier"] },
-  celeste: { strapIds: ["bracelet"], files: ["celeste"] },
-};
-// محصولات نمونه عکسِ مشابه‌ترین مدل را استفاده می‌کنند
-const SAMPLES: Record<string, string> = {
-  onyx: "noir", verde: "noir", rose: "noir", aurore: "noir",
-  ivoire: "havane", camelia: "havane", soie: "havane",
-  bleu: "acier", marine: "acier", titane: "acier",
-  perle: "celeste", opale: "celeste",
-};
-for (const p of [...bestsellers.products, ...EXTRA]) {
-  const ph = PHOTOS[SAMPLES[p.id] ?? p.id];
-  if (!ph) continue;
-  p.strapIds = ph.strapIds;
-  p.strapImages = Object.fromEntries(ph.strapIds.map((id, i) => [id, `${dir}/${ph.files[i]}.webp`]));
-  p.image = `${dir}/${ph.files[0]}.webp`;
-}
-
-const productPhoto = "/images/products/noir-black.webp";
+const productPhoto = "/images/aurum-watch-hero.png";
 // تصویر عکاسی‌شدهٔ فعلی به‌عنوان تصویر جایگزین تا زمان بارگذاری عکس اختصاصی هر SKU.
 export const catalog: Product[] = [...bestsellers.products, ...EXTRA].map((product) => ({
   ...product,
@@ -146,21 +126,6 @@ export const catalogText = {
 };
 
 export const getProduct = (id: string) => catalog.find((p) => p.id === id);
-
-export function strapsFor(p?: Product): Strap[] {
-  if (!p?.strapIds) return straps;
-  return p.strapIds.flatMap((id) => {
-    const st = straps.find((s) => s.id === id);
-    // دستبند فلزیِ خودِ ساعت هزینهٔ اضافه ندارد
-    return st ? [st.kind === "metal" ? { ...st, delta: 0, swatch: st.color } : st] : [];
-  });
-}
-export function getStrap(id: string, p?: Product): Strap {
-  const list = strapsFor(p);
-  return list.find((s) => s.id === id) ?? list[0];
-}
-export const photoFor = (p: Product, strapId: string) =>
-  p.strapImages?.[getStrap(strapId, p).id] ?? p.image ?? "/images/products/noir-black.webp";
 
 export const productPage = {
   photosTitle: "از نزدیک", othersTitle: "ساعت‌های دیگر",
@@ -203,7 +168,7 @@ export const featured = {
   name: ["Noir", "Édition"],
   tagline: "ساعتی که فقط ۲۰۰ نفر صاحبش می‌شوند",
   text: "موومنت اسکلتی دست‌ساز، کیس رزگلد ۱۸ عیار و شماره‌گذاری اختصاصی روی هر قطعه. پیش‌فروش تا تکمیل ظرفیت ادامه دارد.",
-  image: "/images/products/noir-black.webp" as string | undefined,
+  image: undefined as string | undefined, // مثلاً "/featured/edition.webp"
   specs: [
     ["۱۸ عیار", "کیس رزگلد"],
     ["اسکلتی", "موومنت دست‌ساز"],
@@ -280,6 +245,7 @@ export const footer = {
     { label: "قوانین و مقررات", href: "/terms" },
     { label: "حریم خصوصی", href: "/privacy" },
     { label: "تماس با ما", href: "/contact" },
+    { label: "حساب من", href: "/account" },
   ],
   copy: "© ۲۰۲۷ AURUM. تمامی حقوق محفوظ است.",
 };
@@ -295,8 +261,8 @@ export const checkoutText = {
     province: "استان را انتخاب کنید", city: "شهر را وارد کنید", postal: "کد پستی باید ۱۰ رقم باشد", address: "نشانی را کامل‌تر بنویسید",
   } as Record<string, string>,
   summary: "خلاصه سفارش", subtotal: "جمع کالاها", shippingCost: "هزینهٔ ارسال", free: "رایگان", total: "مبلغ قابل پرداخت",
-  place: "ثبت سفارش", placing: "در حال ثبت…",
-  successTitle: "سفارش شما ثبت شد", successText: "برای هماهنگی پرداخت با شما تماس می‌گیریم. از اعتماد شما سپاسگزاریم.",
+  place: "ثبت سفارش و پرداخت", placing: "در حال ثبت…",
+  successTitle: "سفارش شما ثبت شد", successText: "جزئیات سفارش به‌زودی پیامک می‌شود. از اعتماد شما سپاسگزاریم.",
   number: "شمارهٔ سفارش", back: "بازگشت به فروشگاه", ship: "روش ارسال",
 };
 

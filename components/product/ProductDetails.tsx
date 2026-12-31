@@ -27,7 +27,7 @@ export default function ProductDetails({ product }: { product: Product }) {
       <Carousel className={s.others} label={t.othersTitle}>
         {others.map((o) => (
           <Link key={o.id} href={`/products/${o.id}`} className={s.card}>
-            <span className={s.art}><img src={o.image || "/images/products/noir-black.webp"} alt={o.name} /></span>
+            <span className={s.art}><img src={o.image || "/images/aurum-watch-hero.png"} alt={o.name} /></span>
             <b>{o.name}</b>
             <small>{toman(o.price)} {t.currency}</small>
           </Link>

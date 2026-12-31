@@ -40,12 +40,11 @@ export default function CheckoutView() {
   const [status, setStatus] = useState<"idle" | "pending" | "done">("idle");
   const [order, setOrder] = useState<{ id: string; total: number; shipName: string } | null>(null);
   const [sumOpen, setSumOpen] = useState(false);
-  const [failed, setFailed] = useState("");
 
   const rows: Row[] = useMemo(
     () => lines.flatMap((l) => {
       const p = getProduct(l.productId);
-      return p ? [{ key: `${l.productId}:${l.strapId}`, qty: l.qty, p, st: getStrap(l.strapId, p) }] : [];
+      return p ? [{ key: `${l.productId}:${l.strapId}`, qty: l.qty, p, st: getStrap(l.strapId) }] : [];
     }),
     [lines]
   );
@@ -75,24 +74,12 @@ export default function CheckoutView() {
     const first = ORDER.find((k) => errors[k]);
     if (first) { document.getElementById(`f-${first}`)?.focus(); return; }
     setStatus("pending");
-    setFailed("");
-    fetch("/api/orders", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ customer: form, shipping: ship, payment: pay, lines }),
-    })
-      .then(async (res) => {
-        if (!res.ok) throw new Error();
-        const data: { id: string; total: number } = await res.json();
-        setOrder({ id: data.id, total: data.total, shipName: shipOpt.name });
-        clear();
-        setStatus("done");
-        window.scrollTo({ top: 0 });
-      })
-      .catch(() => {
-        setStatus("idle");
-        setFailed("ثبت سفارش انجام نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.");
-      });
+    setTimeout(() => {
+      setOrder({ id: `AU-${Math.floor(100000 + Math.random() * 900000)}`, total, shipName: shipOpt.name });
+      clear();
+      setStatus("done");
+      window.scrollTo({ top: 0 });
+    }, 1200);
   };
 
   if (!ready) return <div className={s.page} />;
@@ -132,6 +119,7 @@ export default function CheckoutView() {
     );
   }
 
+  // LAUNCH-BLOCKER: ثبت سفارش فعلاً فقط شبیه‌سازی است؛ قبل از انتشار باید به API و درگاه پرداخت واقعی وصل شود (docs/DEPLOYMENT.md)
   const pending = status === "pending";
   const submitBtn = (cls: string) => (
     <button type="submit" form="checkout-form" className={cls} disabled={pending}>
@@ -146,7 +134,6 @@ export default function CheckoutView() {
 
       <div className={s.grid}>
         <form id="checkout-form" className={s.form} onSubmit={submit} noValidate>
-          {failed && <p role="alert">{failed}</p>}
           <Reveal y={24} delay={0.04} className={s.card}>
             <h2><i>۱</i>{t.steps[0]}</h2>
             <div className={s.row2}>

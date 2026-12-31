@@ -41,7 +41,7 @@ export default function Gallery({ product, strap }: { product: Product; strap: S
 
   const art = (sl: Slide, big: boolean) => {
     if (sl.key === "photo") return <ImageSlot src={sl.src} alt={sl.label} ratio="1/1" label={big ? "جای عکس روی مچ" : ""} className={s.photo} />;
-    return <ImageSlot src={product.image || "/images/products/noir-black.webp"} alt={`${product.name} ${sl.label}`} ratio="1/1" className={s.photo} />;
+    return <ImageSlot src={product.image || "/images/aurum-watch-hero.png"} alt={`${product.name} ${sl.label}`} ratio="1/1" className={s.photo} />;
   };
 
   return (

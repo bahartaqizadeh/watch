@@ -1,4 +1,3 @@
-import { photoFor } from "@/lib/content";
 import Watch from "@/components/watch/Watch";
 import { checkoutText as t, type Product, type Strap } from "@/lib/content";
 import { toman } from "@/lib/format";
@@ -15,7 +14,7 @@ export default function OrderSummary({ rows, subtotal, shipping, total }: Props)
         {rows.map(({ key, qty, p, st }) => (
           <li key={key}>
             <span className={s.thumb}>
-              {p.strapImages ? <img src={photoFor(p, st.id)} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Watch live={false} dial={p.dial} metal={p.metal} strap={st.color} strapKind={st.kind} strapAccent={st.accent} strapId={st.id} />}
+              <Watch live={false} dial={p.dial} metal={p.metal} strap={st.color} strapKind={st.kind} strapAccent={st.accent} strapId={st.id} />
             </span>
             <span className={s.info}><b>{p.name}</b><small>{st.name} · {toman(qty)} عدد</small></span>
             <span className={s.price}>{toman((p.price + st.delta) * qty)}</span>
